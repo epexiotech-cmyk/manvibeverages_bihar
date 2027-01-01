@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(30px) scale(0.985);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .water-gradient {
+    background: linear-gradient(135deg, #f8fbff 0%, #e0f2fe 55%, #f0f9ff 100%);
+  }
+
+  .royal-gradient {
+    background: linear-gradient(135deg, #072761 0%, #0b3b8c 55%, #1e40af 100%);
+  }
+}
+
+@media (pointer: fine) {
+  html.custom-bottle-cursor,
+  html.custom-bottle-cursor * {
+    cursor: none !important;
+  }
+}
