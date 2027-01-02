@@ -22,6 +22,8 @@ export function Footer() {
             <img
               src={siteConfig.assets.logos.full}
               alt={`${siteConfig.companyName} — ${siteConfig.brandName}`}
+              loading="lazy"
+              decoding="async"
               className="h-20 sm:h-24 w-auto object-contain"
             />
 
