@@ -112,10 +112,15 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-10 pt-6 border-t border-aqua-sky/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-ink-light">
-          <p>
-            © {currentYear} {siteConfig.companyName} •{' '}
-            <a href={siteConfig.domain} className="hover:text-royal-blue transition-colors">
-              manvibeverages.in
+          <p className="text-center sm:text-left leading-relaxed">
+            © {currentYear} {siteConfig.companyName}. All rights reserved. | Designed by{' '}
+            <a
+              href="https://epexio.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#EA580C] hover:text-[#C2410C] transition-colors"
+            >
+              Epexio Techno Solutions
             </a>
           </p>
 
