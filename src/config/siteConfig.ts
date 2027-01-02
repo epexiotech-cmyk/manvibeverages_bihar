@@ -1,3 +1,12 @@
+export interface PackSizeItem {
+  id: string;
+  size: string;
+  tag: string;
+  useCase: string;
+  isFlagship?: boolean;
+  highlight?: boolean;
+}
+
 export interface ProductItem {
   id: string;
   name: string;
@@ -14,6 +23,7 @@ export interface PurificationStage {
   step: number;
   title: string;
   description: string;
+  highlight?: boolean;
 }
 
 export interface TrustPillar {
@@ -34,10 +44,11 @@ const FULL_ADDRESS =
 
 export const siteConfig = {
   companyName: 'Manvi Beverages',
-  brandName: 'Aquaessence®',
+  brandName: 'Aquaessence',
   brandTitle: 'Aquaessence',
   tagline: 'The Essence of Purity',
-  regionalBadge: 'Champaran ka apna Brand',
+  established: 'January 2027',
+  regionalBadge: 'Champaran का अपना Brand',
   categoryLabel: 'Premium Packaged Drinking Water',
   domain: 'https://manvibeverages.in',
 
@@ -77,9 +88,9 @@ export const siteConfig = {
   about: {
     heading: 'Welcome to Aquaessence',
     paragraphs: [
-      'Aquaessence is a packaged drinking water brand from Manvi Beverages, established with a vision to deliver quality drinking water with a commitment to purity and customer trust.',
+      'Aquaessence is a packaged drinking water brand from Manvi Beverages, established in January 2027 with a vision to deliver quality drinking water with a commitment to purity and customer trust.',
       'Inspired by the importance of water in everyday life, our brand stands for freshness, quality and responsible manufacturing.',
-      'Proudly associated with Champaran, Bihar, Aquaessence aims to bring a premium drinking water experience to households, businesses, hotels, restaurants and events.',
+      'Proudly associated with West Champaran, Bihar - 845307, Curving purity across- Retailers, Aquaessence aims to bring a premium drinking water experience to households, businesses, hotels, restaurants and events.',
     ],
     vision: {
       title: 'Our Vision',
@@ -114,11 +125,18 @@ export const siteConfig = {
       },
       {
         step: 4,
+        title: 'OZONIZED (Ozone Disinfection).',
+        description:
+          'Advanced ozonation for lasting freshness, crisp taste, and superior microbiological protection.',
+        highlight: true,
+      },
+      {
+        step: 5,
         title: 'Hygienic bottling and packaging.',
         description: 'Controlled, clean bottling with tamper-evident sealing.',
       },
       {
-        step: 5,
+        step: 6,
         title: 'Quality monitoring and process control.',
         description: 'Continuous checks at every stage to ensure consistent purity.',
       },
@@ -159,7 +177,7 @@ export const siteConfig = {
   products: [
     {
       id: 'aquaessence-1l',
-      name: 'Aquaessence® 1 Litre',
+      name: 'Aquaessence 1 Litre',
       size: '1000 ml (1L)',
       tagline: 'The Essence of Purity',
       description:
@@ -167,7 +185,9 @@ export const siteConfig = {
       image: '/assets/bottle-1l.jpeg',
       badge: 'Flagship Pack',
       highlights: [
-        'RO & UV Treated',
+        'RO Purified',
+        'UV Treated',
+        'OZONIZED',
         'Multi-Stage Filtration',
         'Tamper-Evident Royal Blue Cap',
         'Hygienically Bottled in West Champaran',
@@ -176,10 +196,34 @@ export const siteConfig = {
     },
   ] satisfies ProductItem[],
 
-  upcomingPacksNote:
-    'Additional pack sizes (250ml, 500ml, 20L) coming soon — contact us for custom bulk requirements.',
+  packSizes: [
+    {
+      id: '250ml',
+      size: '250 ml',
+      tag: 'Event & Travel Pack',
+      useCase: 'Events, Weddings, Meetings & Travel',
+      highlight: true,
+    },
+    {
+      id: '500ml',
+      size: '500 ml',
+      tag: 'On-the-Go Pack',
+      useCase: 'Retail, Restaurants, Hotels & On-the-Go',
+      highlight: true,
+    },
+    {
+      id: '1l',
+      size: '1 L',
+      tag: 'Flagship',
+      useCase: 'Households, Offices & Daily Hydration',
+      isFlagship: true,
+    },
+  ] satisfies PackSizeItem[],
 
-  targetSegments: ['Households', 'Businesses', 'Hotels', 'Restaurants', 'Events'],
+  upcomingPacksNote:
+    'Available in 250 ml, 500 ml, and 1 L bottles — contact us for custom bulk & dealership requirements.',
+
+  targetSegments: ['Retailers', 'Households', 'Businesses', 'Hotels', 'Restaurants', 'Events'],
 
   inquiryOptions: [
     {
@@ -187,35 +231,35 @@ export const siteConfig = {
       label: 'Dealership / Distributorship',
       segment: 'Businesses',
       defaultMessage:
-        'Hello Manvi Beverages, I am interested in Aquaessence® dealership / distributorship opportunities in my area.',
+        'Hello Manvi Beverages, I am interested in Aquaessence dealership / distributorship opportunities (250 ml, 500 ml & 1 L) in my area.',
     },
     {
       id: 'hotels-restaurants',
       label: 'Hotel / Restaurant Supply',
       segment: 'Hotels & Restaurants',
       defaultMessage:
-        'Hello Manvi Beverages, we would like to enquire about regular Aquaessence® 1L bottle supply for our hotel / restaurant.',
+        'Hello Manvi Beverages, we would like to enquire about regular Aquaessence (250 ml / 500 ml / 1 L) bottle supply for our hotel / restaurant.',
     },
     {
       id: 'events',
       label: 'Wedding & Event Bulk Order',
       segment: 'Events',
       defaultMessage:
-        'Hello Manvi Beverages, I need bulk Aquaessence® packaged drinking water for an upcoming wedding / event.',
+        'Hello Manvi Beverages, I need bulk Aquaessence packaged drinking water (250 ml / 500 ml / 1 L) for an upcoming wedding / event.',
     },
     {
       id: 'business-office',
       label: 'Business / Office Supply',
       segment: 'Businesses',
       defaultMessage:
-        'Hello Manvi Beverages, we would like to enquire about regular Aquaessence® drinking water supply for our business / office.',
+        'Hello Manvi Beverages, we would like to enquire about regular Aquaessence drinking water supply (250 ml / 500 ml / 1 L) for our business / office.',
     },
     {
       id: 'retail-household',
       label: 'Retail Inquiry',
       segment: 'Households',
       defaultMessage:
-        'Hello Manvi Beverages, I would like to enquire about retail / household supply of Aquaessence® 1L packaged drinking water.',
+        'Hello Manvi Beverages, I would like to enquire about retail / household supply of Aquaessence (250 ml / 500 ml / 1 L) packaged drinking water.',
     },
   ] satisfies InquiryOption[],
 };
@@ -223,6 +267,6 @@ export const siteConfig = {
 export function buildWhatsAppUrl(customMessage?: string): string {
   const message =
     customMessage?.trim() ||
-    'Hello Manvi Beverages, I would like to enquire about Aquaessence® packaged drinking water.';
+    'Hello Manvi Beverages, I would like to enquire about Aquaessence packaged drinking water.';
   return `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

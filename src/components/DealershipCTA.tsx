@@ -6,6 +6,7 @@ import { WaveDivider } from './WaveDivider';
 
 export function DealershipCTA() {
   const [selectedId, setSelectedId] = useState(siteConfig.inquiryOptions[0].id);
+  const [selectedPack, setSelectedPack] = useState<string>('All (250 ml, 500 ml, 1 L)');
   const [name, setName] = useState('');
   const [city, setCity] = useState('');
 
@@ -14,7 +15,7 @@ export function DealershipCTA() {
     siteConfig.inquiryOptions[0];
 
   const buildCustomInquiryMessage = () => {
-    const parts = [selectedOption.defaultMessage];
+    const parts = [selectedOption.defaultMessage, `Pack Size: ${selectedPack}`];
     if (name.trim()) {
       parts.push(`Name: ${name.trim()}`);
     }
@@ -83,6 +84,31 @@ export function DealershipCTA() {
                   </button>
                 );
               })}
+            </div>
+
+            <p className="text-xs font-semibold uppercase tracking-wider text-aqua-sky-soft mt-6 mb-3">
+              2. Select Bottle Size
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['All (250 ml, 500 ml, 1 L)', ...siteConfig.packSizes.map((p) => p.size)].map(
+                (packLabel) => {
+                  const active = packLabel === selectedPack;
+                  return (
+                    <button
+                      key={packLabel}
+                      type="button"
+                      onClick={() => setSelectedPack(packLabel)}
+                      className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all ${
+                        active
+                          ? 'bg-aqua-sky text-royal-blue-dark shadow-md scale-[1.02]'
+                          : 'bg-white/10 text-white/90 border border-white/20 hover:bg-white/20'
+                      }`}
+                    >
+                      {packLabel}
+                    </button>
+                  );
+                }
+              )}
             </div>
 
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">

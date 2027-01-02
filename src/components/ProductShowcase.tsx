@@ -21,6 +21,58 @@ export function ProductShowcase() {
             </p>
           </Reveal>
 
+          {/* Box-Free Pack Sizes Highlight (250 ml, 500 ml, 1 L) */}
+          <Reveal delayMs={60} className="mt-10 pt-8 border-t border-aqua-sky/25 max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-aqua-sky-dark mb-5">
+              Available Bottle Sizes
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-7">
+              {siteConfig.packSizes.map((pack) => (
+                <div
+                  key={pack.id}
+                  className={`group relative pl-4 border-l-2 transition-all duration-300 ${
+                    pack.highlight
+                      ? 'border-aqua-sky hover:border-royal-blue'
+                      : 'border-champaran-gold/70 hover:border-champaran-gold-dark'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-flex items-center rounded-full px-3 py-1 font-display text-lg sm:text-xl font-extrabold tracking-tight ${
+                        pack.highlight
+                          ? 'bg-gradient-to-r from-royal-blue to-aqua-sky-dark text-white shadow-aqua'
+                          : 'bg-champaran-gold-light text-royal-blue border border-champaran-gold/40'
+                      }`}
+                    >
+                      {pack.size}
+                    </span>
+                    <span
+                      className={`text-[11px] font-bold uppercase tracking-wider ${
+                        pack.isFlagship ? 'text-champaran-gold-dark' : 'text-aqua-sky-dark'
+                      }`}
+                    >
+                      {pack.tag}
+                    </span>
+                  </div>
+                  <p className="mt-2.5 text-sm font-medium text-slate-ink-muted leading-snug">
+                    {pack.useCase}
+                  </p>
+                  <a
+                    href={buildWhatsAppUrl(
+                      `Hello Manvi Beverages, I would like to enquire about Aquaessence ${pack.size} packaged drinking water.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-royal-blue hover:text-aqua-sky-dark transition-colors"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 text-aqua-sky-dark" />
+                    <span>Enquire {pack.size}</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
           {/* Box-Free Featured Product(s) */}
           <div className="mt-12 space-y-12">
             {siteConfig.products

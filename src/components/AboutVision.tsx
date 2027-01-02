@@ -1,4 +1,4 @@
-import { Compass, Droplets, Eye, MapPin, Target } from 'lucide-react';
+import { Calendar, Compass, Droplets, Eye, MapPin, Target } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { Reveal } from './Reveal';
 
@@ -21,8 +21,13 @@ export function AboutVision() {
                 className="inline-flex items-center gap-1.5 text-slate-ink-muted hover:text-royal-blue transition-colors normal-case tracking-normal font-medium"
               >
                 <MapPin className="h-3.5 w-3.5 text-aqua-sky-dark shrink-0" />
-                <span>Balthar (Sikta), West Champaran, Bihar</span>
+                <span>Balthar (Sikta), West Champaran, Bihar - 845307</span>
               </a>
+              <span className="text-aqua-sky/40">•</span>
+              <span className="inline-flex items-center gap-1.5 text-slate-ink-muted normal-case tracking-normal font-medium">
+                <Calendar className="h-3.5 w-3.5 text-aqua-sky-dark shrink-0" />
+                <span>Est. {siteConfig.established}</span>
+              </span>
             </div>
 
             <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-royal-blue">

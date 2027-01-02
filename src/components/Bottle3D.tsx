@@ -340,19 +340,20 @@ function createBottleLabelCanvas(boyImg?: HTMLImageElement): HTMLCanvasElement {
   ctx.fillText('Process', leftX, 192);
 
   const stages = [
-    { label: 'RO Purified', y: 256, icon: 'filter' as const },
-    { label: 'UV Treated', y: 318, icon: 'uv' as const },
-    { label: 'Multi-Stage', label2: 'Filtration', y: 386, icon: 'drop' as const },
+    { label: 'RO Purified', y: 242, icon: 'filter' as const },
+    { label: 'UV Treated', y: 294, icon: 'uv' as const },
+    { label: 'OZONIZED', y: 346, icon: 'ozone' as const, highlight: true },
+    { label: 'Multi-Stage', label2: 'Filtration', y: 400, icon: 'drop' as const },
   ];
 
   for (const st of stages) {
     ctx.save();
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+    ctx.fillStyle = st.highlight ? 'rgba(224, 242, 254, 0.98)' : 'rgba(255, 255, 255, 0.94)';
     ctx.beginPath();
     ctx.roundRect(leftX + 10, st.y - 19, 138, 38, 19);
     ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = '#BAE6FD';
+    ctx.lineWidth = st.highlight ? 2 : 1.5;
+    ctx.strokeStyle = st.highlight ? '#0284C7' : '#BAE6FD';
     ctx.stroke();
     ctx.restore();
 
@@ -388,6 +389,13 @@ function createBottleLabelCanvas(boyImg?: HTMLImageElement): HTMLCanvasElement {
         ctx.lineTo(icX + Math.cos(ang) * 11, icY + Math.sin(ang) * 11);
         ctx.stroke();
       }
+    } else if (st.icon === 'ozone') {
+      // Three-atom O3 cluster inside circular blue badge
+      ctx.beginPath();
+      ctx.arc(icX, icY - 5, 3.3, 0, Math.PI * 2);
+      ctx.arc(icX - 5.5, icY + 4, 3.3, 0, Math.PI * 2);
+      ctx.arc(icX + 5.5, icY + 4, 3.3, 0, Math.PI * 2);
+      ctx.fill();
     } else {
       ctx.beginPath();
       ctx.moveTo(icX, icY - 9);
@@ -401,6 +409,13 @@ function createBottleLabelCanvas(boyImg?: HTMLImageElement): HTMLCanvasElement {
     if (st.label2) {
       ctx.fillText(st.label, leftX + 43, st.y - 8);
       ctx.fillText(st.label2, leftX + 43, st.y + 9);
+    } else if (st.icon === 'ozone') {
+      // Three-atom O3 cluster inside circular blue badge
+      ctx.beginPath();
+      ctx.arc(icX, icY - 5, 3.3, 0, Math.PI * 2);
+      ctx.arc(icX - 5.5, icY + 4, 3.3, 0, Math.PI * 2);
+      ctx.arc(icX + 5.5, icY + 4, 3.3, 0, Math.PI * 2);
+      ctx.fill();
     } else {
       ctx.fillText(st.label, leftX + 43, st.y + 1);
     }
@@ -532,7 +547,7 @@ function createBottleLabelCanvas(boyImg?: HTMLImageElement): HTMLCanvasElement {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#051E4D';
     ctx.font = '800 28px Outfit, sans-serif';
-    ctx.fillText('AQUAESSENCE®', bx, 250);
+    ctx.fillText('AQUAESSENCE', bx, 250);
     ctx.fillStyle = '#0284C7';
     ctx.font = '700 21px Inter, sans-serif';
     ctx.fillText('Pure & Safe Drinking Water', bx, 295);
@@ -550,7 +565,7 @@ function createBottleLabelCanvas(boyImg?: HTMLImageElement): HTMLCanvasElement {
 }
 
 /**
- * Persistent scroll-driven 3D Aquaessence® 1L bottle stage:
+ * Persistent scroll-driven 3D Aquaessence 1L bottle stage:
  * - Hero (top): sits on right side, cap closed, full bottle.
  * - Scroll into About: smoothly glides across to left column with spring physics,
  *   unscrews cap, and fills from 0% -> 92% via real-physics falling water droplets
