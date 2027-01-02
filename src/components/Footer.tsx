@@ -35,8 +35,8 @@ export function Footer() {
 
             <p className="mt-4 max-w-sm text-sm text-slate-ink-muted leading-relaxed">
               <strong className="text-royal-blue">{siteConfig.brandName}</strong> —{' '}
-              {siteConfig.tagline}. {siteConfig.categoryLabel} by {siteConfig.companyName}, proudly
-              associated with West Champaran, Bihar.
+              {siteConfig.tagline}. {siteConfig.companyName} is a bottled water manufacturer in
+              Bihar based in West Champaran, delivering hygienically packaged drinking water.
             </p>
           </div>
 
